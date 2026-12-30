@@ -1,38 +1,162 @@
 <!DOCTYPE html>
+<!--
+  Hadelard Games — página do estúdio (vitrine)
+  https://hadelard.com.br/
+  Bilíngue PT + EN. O selo "Em breve na App Store" é um placeholder: quando o
+  Mach 8 HD estiver no ar, trocar pelo link oficial da App Store.
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hadelard Games</title>
-<meta name="description" content="Hadelard Games — jogos independentes feitos no Brasil. Independent games made in Brazil.">
+<title>Hadelard Games — Independent games made in Brazil</title>
+<meta name="description" content="Hadelard Games — jogos independentes feitos no Brasil. Independent games made in Brazil. Fair games: no ads, no tracking, 100% offline. First title: Mach 8 HD, a retro arcade space shooter.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hadelard Games">
+<meta property="og:description" content="Independent games made in Brazil. Fair games: no ads, no tracking, 100% offline. First title: Mach 8 HD.">
+<meta property="og:url" content="https://hadelard.com.br/">
+<meta property="og:image" content="https://hadelard.com.br/assets/og.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0 1rem 3rem; background: #0b0e1a; color: #e8eaf2; }
-  @media (prefers-color-scheme: light) { body { background: #f6f7fb; color: #1c2030; } }
-  main { max-width: 44rem; margin: 0 auto; text-align: center; }
-  header { padding: 4rem 0 1rem; }
-  header h1 { margin: 0 0 .5rem; font-size: 2.75rem; letter-spacing: .02em; }
-  header p { margin: 0; opacity: .75; font-size: 1.1rem; }
-  .card { display: block; margin: 2.5rem auto 0; padding: 1.25rem 1.5rem; max-width: 26rem; border: 2px solid #3d5afe; border-radius: 12px; text-decoration: none; color: inherit; }
-  .card strong { font-size: 1.25rem; display: block; margin-bottom: .25rem; }
-  .card span { opacity: .75; font-size: .95rem; }
-  .card:hover { background: #3d5afe22; }
-  a { color: #7aa2ff; }
-  @media (prefers-color-scheme: light) { a { color: #2046c8; } }
-  footer { text-align: center; opacity: .6; font-size: .9rem; margin-top: 4rem; }
+  :root{
+    --bg:#070418; --bg2:#120833; --panel:#0d1030; --panel2:#11163c;
+    --ink:#eef1ff; --muted:#a7add6; --cyan:#3ee6ff; --magenta:#ff3ec8;
+    --amber:#ffb02e; --line:rgba(62,230,255,.28);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); line-height:1.6;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(255,62,200,.16), transparent 60%),
+      radial-gradient(50rem 26rem at 8% 0%, rgba(62,230,255,.14), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 36rem);
+    background-color:var(--bg);
+  }
+  a{color:var(--cyan)}
+  img{max-width:100%; display:block}
+  .wrap{max-width:68rem; margin:0 auto; padding:0 1.1rem}
+
+  header.studio{text-align:center; padding:3.4rem 0 .6rem}
+  header.studio h1{
+    margin:0; font-size:clamp(2.2rem,7vw,3.6rem); font-weight:900; letter-spacing:.1em; line-height:1.05;
+  }
+  header.studio h1 b{
+    background:linear-gradient(92deg, var(--cyan) 5%, #8ab6ff 45%, var(--magenta) 98%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header.studio p{margin:.6rem 0 0; color:var(--muted); font-size:1.05rem; letter-spacing:.06em}
+
+  .feature{margin:2.2rem auto 0}
+  .feature .banner{border-radius:1.1rem; border:1px solid var(--line); box-shadow:0 1.2rem 3.5rem rgba(0,0,0,.55)}
+  .feature-card{
+    display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap;
+    margin:-3.2rem auto 0; position:relative; max-width:56rem;
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line); border-radius:1.1rem; padding:1.4rem 1.5rem;
+    box-shadow:0 1rem 2.6rem rgba(0,0,0,.5);
+  }
+  .feature-card .icon{width:7.2rem; height:7.2rem; border-radius:24%; box-shadow:0 0 0 2px var(--line), 0 0 2rem rgba(255,62,200,.35)}
+  .feature-card .info{flex:1 1 18rem}
+  .feature-card h2{margin:0; font-size:2rem; letter-spacing:.05em; line-height:1.1}
+  .feature-card .tag{margin:.25rem 0 .5rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.86rem; color:var(--cyan)}
+  .feature-card p{margin:.35rem 0; font-size:.98rem}
+  .feature-card p.pt{color:var(--muted); font-size:.93rem}
+  .pill{
+    display:inline-block; border:1px solid rgba(255,176,46,.55); color:var(--amber);
+    border-radius:99rem; padding:.14rem .7rem; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .btn{
+    display:inline-block; margin-top:.8rem; padding:.62rem 1.25rem; border-radius:.7rem;
+    background:linear-gradient(92deg, rgba(62,230,255,.18), rgba(255,62,200,.18));
+    border:1.5px solid var(--line); color:var(--ink); text-decoration:none; font-weight:700; letter-spacing:.04em;
+  }
+  .btn:hover{border-color:var(--cyan)}
+
+  section.block{padding:2.8rem 0 .4rem}
+  h2.sec{font-size:clamp(1.4rem,4.2vw,1.9rem); margin:0 0 .3rem; letter-spacing:.08em; text-transform:uppercase}
+  h2.sec .sub{display:block; font-size:.9rem; color:var(--muted); letter-spacing:.14em; margin-top:.25rem}
+  .grid{display:grid; gap:1rem; margin-top:1.3rem}
+  @media(min-width:44rem){ .grid{grid-template-columns:1fr 1fr} }
+  .card{
+    display:flex; gap:1.05rem; align-items:flex-start; text-decoration:none; color:inherit;
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.2rem;
+  }
+  a.card:hover{border-color:var(--cyan)}
+  .card img{width:5.2rem; height:5.2rem; border-radius:24%; flex:none}
+  .card h3{margin:.1rem 0 .25rem; font-size:1.2rem; letter-spacing:.04em}
+  .card p{margin:.2rem 0; font-size:.93rem; color:var(--muted)}
+  .card.ghost{align-items:center; justify-content:center; text-align:center; border-style:dashed; color:var(--muted); min-height:7.4rem}
+  .lead{max-width:46rem}
+  .pt-text{color:var(--muted)}
+  footer{text-align:center; color:var(--muted); font-size:.9rem; margin:3.4rem 0 2.6rem}
+  footer a{color:var(--muted)}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Hadelard Games</h1>
+<main class="wrap">
+
+  <header class="studio">
+    <h1>HADELARD <b>GAMES</b></h1>
     <p>Jogos independentes feitos no Brasil · Independent games made in Brazil</p>
   </header>
 
-  <a class="card" href="/mach8hd/">
-    <strong>Mach 8 HD</strong>
-    <span>Política de Privacidade e Suporte · Privacy Policy &amp; Support</span>
-  </a>
+  <!-- ================= DESTAQUE: MACH 8 HD ================= -->
+  <div class="feature">
+    <img class="banner" src="/assets/hero.jpg" alt="Mach 8 HD — gameplay no mundo Oceano" width="1920" height="884">
+    <div class="feature-card">
+      <img class="icon" src="/assets/icon-256.jpg" alt="Ícone do Mach 8 HD" width="256" height="256">
+      <div class="info">
+        <span class="pill">Coming soon · Em breve</span>
+        <h2>Mach 8 HD</h2>
+        <p class="tag">Retro Arcade Space Shooter</p>
+        <p>Ten ships, nine worlds, ten bosses and 99 achievements — a handcrafted love letter
+        to classic shoot-'em-ups. No ads, no accounts, no tracking. Just you and 1000 km of sky.</p>
+        <p class="pt">Dez naves, nove mundos, dez chefes e 99 conquistas. Sem anúncios, sem
+        contas, sem rastreamento — só você e 1000 km de céu.</p>
+        <!-- TODO (loja): quando o app estiver no ar, acrescentar aqui o link oficial da App Store. -->
+        <a class="btn" href="/mach8hd/">Discover the game · Conheça o jogo →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JOGOS ================= -->
+  <section class="block">
+    <h2 class="sec">Our games <span class="sub">Nossos jogos</span></h2>
+    <div class="grid">
+      <a class="card" href="/mach8hd/">
+        <img src="/assets/icon-256.jpg" alt="Ícone do Mach 8 HD" width="256" height="256">
+        <div>
+          <h3>Mach 8 HD</h3>
+          <p>Retro arcade space shooter · Shooter espacial retrô</p>
+          <p>iPhone &amp; iPad · Free with a one-time full-game unlock · Grátis com desbloqueio único</p>
+          <p><span class="pill">Coming soon · Em breve</span></p>
+        </div>
+      </a>
+      <div class="card ghost">
+        <p>Next project in the hangar…<br>Próximo projeto no hangar…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESTÚDIO ================= -->
+  <section class="block">
+    <h2 class="sec">The studio <span class="sub">O estúdio</span></h2>
+    <p class="lead">
+      Hadelard Games is an independent studio from Brazil making games the fair way:
+      no ads, no tracking, no accounts — games that work fully offline and respect the
+      person on the other side of the screen. Our first title, <strong>Mach 8 HD</strong>,
+      was born as a tiny PICO-8 cartridge and grew into a full HD adventure.
+    </p>
+    <p class="lead pt-text">
+      A Hadelard Games é um estúdio independente brasileiro que faz jogos do jeito justo:
+      sem anúncios, sem rastreamento, sem contas — jogos 100% offline, que respeitam quem
+      está do outro lado da tela. Nosso primeiro título, o <strong>Mach 8 HD</strong>,
+      nasceu como um pequeno cartucho de PICO-8 e cresceu até virar uma aventura completa em HD.
+    </p>
+  </section>
 
   <footer>
     <p>Suporte · Support: <a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a></p>
