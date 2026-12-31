@@ -1,167 +1,180 @@
 <!DOCTYPE html>
-<!--
-  Hadelard Games — página do estúdio (vitrine)
-  https://hadelard.com.br/
-  Bilíngue PT + EN. O selo "Em breve na App Store" é um placeholder: quando o
-  Mach 8 HD estiver no ar, trocar pelo link oficial da App Store.
--->
-<html lang="pt-BR">
+<html lang="en" data-lang="en"
+  data-title-en="Hadelard Games — Finished games. Paid once."
+  data-title-pt="Hadelard Games — Jogos completos. Pagos uma vez."
+  data-desc-en="Hadelard Games is a one-person indie studio from Blumenau, Brazil. First game: Mach 8 HD, a retro vertical shooter for iPhone & iPad. Free to try, one unlock, no ads, no tracking."
+  data-desc-pt="A Hadelard Games é um estúdio indie de uma pessoa só, de Blumenau, Brasil. Primeiro jogo: Mach 8 HD, um shooter vertical retrô para iPhone e iPad. Grátis para testar, um desbloqueio, sem anúncios, sem rastreio.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hadelard Games — Independent games made in Brazil</title>
-<meta name="description" content="Hadelard Games — jogos independentes feitos no Brasil. Independent games made in Brazil. Fair games: no ads, no tracking, 100% offline. First title: Mach 8 HD, a retro arcade space shooter.">
+<title>Hadelard Games — Finished games. Paid once.</title>
+<meta name="description" content="Hadelard Games is a one-person indie studio from Blumenau, Brazil. First game: Mach 8 HD, a retro vertical shooter for iPhone & iPad. Free to try, one unlock, no ads, no tracking.">
+<script>
+document.documentElement.classList.add('js');
+(function(){var h=(location.hash||'').replace('#','');var m={privacy:'en',support:'en',privacidade:'pt',suporte:'pt'};var l=m[h];if(!l){try{l=localStorage.getItem('hg-lang')}catch(e){}}if(l!=='pt')l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l==='pt'?'pt-BR':'en');})();
+</script>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hadelard Games">
-<meta property="og:description" content="Independent games made in Brazil. Fair games: no ads, no tracking, 100% offline. First title: Mach 8 HD.">
+<meta property="og:site_name" content="Hadelard Games">
+<meta property="og:title" content="Hadelard Games — Mach 8 HD">
+<meta property="og:description" content="A one-person indie studio from Brazil. Mach 8 HD: 1000 km straight up. Free to try · unlock once · no ads · no tracking.">
 <meta property="og:url" content="https://hadelard.com.br/">
 <meta property="og:image" content="https://hadelard.com.br/assets/og.jpg">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<style>
-  :root{
-    --bg:#070418; --bg2:#120833; --panel:#0d1030; --panel2:#11163c;
-    --ink:#eef1ff; --muted:#a7add6; --cyan:#3ee6ff; --magenta:#ff3ec8;
-    --amber:#ffb02e; --line:rgba(62,230,255,.28);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; color:var(--ink); line-height:1.6;
-    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:
-      radial-gradient(60rem 30rem at 85% -5%, rgba(255,62,200,.16), transparent 60%),
-      radial-gradient(50rem 26rem at 8% 0%, rgba(62,230,255,.14), transparent 60%),
-      linear-gradient(180deg, var(--bg2), var(--bg) 36rem);
-    background-color:var(--bg);
-  }
-  a{color:var(--cyan)}
-  img{max-width:100%; display:block}
-  .wrap{max-width:68rem; margin:0 auto; padding:0 1.1rem}
-
-  header.studio{text-align:center; padding:3.4rem 0 .6rem}
-  header.studio h1{
-    margin:0; font-size:clamp(2.2rem,7vw,3.6rem); font-weight:900; letter-spacing:.1em; line-height:1.05;
-  }
-  header.studio h1 b{
-    background:linear-gradient(92deg, var(--cyan) 5%, #8ab6ff 45%, var(--magenta) 98%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  header.studio p{margin:.6rem 0 0; color:var(--muted); font-size:1.05rem; letter-spacing:.06em}
-
-  .feature{margin:2.2rem auto 0}
-  .feature .banner{border-radius:1.1rem; border:1px solid var(--line); box-shadow:0 1.2rem 3.5rem rgba(0,0,0,.55)}
-  .feature-card{
-    display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap;
-    margin:-3.2rem auto 0; position:relative; max-width:56rem;
-    background:linear-gradient(180deg, var(--panel2), var(--panel));
-    border:1px solid var(--line); border-radius:1.1rem; padding:1.4rem 1.5rem;
-    box-shadow:0 1rem 2.6rem rgba(0,0,0,.5);
-  }
-  .feature-card .icon{width:7.2rem; height:7.2rem; border-radius:24%; box-shadow:0 0 0 2px var(--line), 0 0 2rem rgba(255,62,200,.35)}
-  .feature-card .info{flex:1 1 18rem}
-  .feature-card h2{margin:0; font-size:2rem; letter-spacing:.05em; line-height:1.1}
-  .feature-card .tag{margin:.25rem 0 .5rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.86rem; color:var(--cyan)}
-  .feature-card p{margin:.35rem 0; font-size:.98rem}
-  .feature-card p.pt{color:var(--muted); font-size:.93rem}
-  .pill{
-    display:inline-block; border:1px solid rgba(255,176,46,.55); color:var(--amber);
-    border-radius:99rem; padding:.14rem .7rem; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
-  }
-  .btn{
-    display:inline-block; margin-top:.8rem; padding:.62rem 1.25rem; border-radius:.7rem;
-    background:linear-gradient(92deg, rgba(62,230,255,.18), rgba(255,62,200,.18));
-    border:1.5px solid var(--line); color:var(--ink); text-decoration:none; font-weight:700; letter-spacing:.04em;
-  }
-  .btn:hover{border-color:var(--cyan)}
-
-  section.block{padding:2.8rem 0 .4rem}
-  h2.sec{font-size:clamp(1.4rem,4.2vw,1.9rem); margin:0 0 .3rem; letter-spacing:.08em; text-transform:uppercase}
-  h2.sec .sub{display:block; font-size:.9rem; color:var(--muted); letter-spacing:.14em; margin-top:.25rem}
-  .grid{display:grid; gap:1rem; margin-top:1.3rem}
-  @media(min-width:44rem){ .grid{grid-template-columns:1fr 1fr} }
-  .card{
-    display:flex; gap:1.05rem; align-items:flex-start; text-decoration:none; color:inherit;
-    background:linear-gradient(180deg, var(--panel2), var(--panel));
-    border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.2rem;
-  }
-  a.card:hover{border-color:var(--cyan)}
-  .card img{width:5.2rem; height:5.2rem; border-radius:24%; flex:none}
-  .card h3{margin:.1rem 0 .25rem; font-size:1.2rem; letter-spacing:.04em}
-  .card p{margin:.2rem 0; font-size:.93rem; color:var(--muted)}
-  .card.ghost{align-items:center; justify-content:center; text-align:center; border-style:dashed; color:var(--muted); min-height:7.4rem}
-  .lead{max-width:46rem}
-  .pt-text{color:var(--muted)}
-  footer{text-align:center; color:var(--muted); font-size:.9rem; margin:3.4rem 0 2.6rem}
-  footer a{color:var(--muted)}
-</style>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/big-shoulders-display-900-latin.woff2">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<main class="wrap">
 
-  <header class="studio">
-    <h1>HADELARD <b>GAMES</b></h1>
-    <p>Jogos independentes feitos no Brasil · Independent games made in Brazil</p>
-  </header>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="Hadelard Games">
+      <img src="assets/logo.svg" alt="" width="26" height="35">
+      <span class="wm">HADELARD<small>GAMES</small></span>
+    </a>
+    <nav class="topnav">
+      <a class="navlink keep" href="mach8hd/"><span class="en">The Game</span><span class="pt">O Jogo</span></a>
+      <a class="navlink" href="#studio"><span class="en">Studio</span><span class="pt">Estúdio</span></a>
+      <a class="navlink" href="mach8hd/#support"><span class="en">Support</span><span class="pt">Suporte</span></a>
+      <span class="langtoggle" role="group" aria-label="Language / Idioma">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+        <button type="button" data-setlang="pt" aria-pressed="false">PT</button>
+      </span>
+    </nav>
+  </div>
+</header>
 
-  <!-- ================= DESTAQUE: MACH 8 HD ================= -->
-  <div class="feature">
-    <img class="banner" src="/assets/hero.jpg" alt="Mach 8 HD — gameplay no mundo Oceano" width="1920" height="884">
-    <div class="feature-card">
-      <img class="icon" src="/assets/icon-256.jpg" alt="Ícone do Mach 8 HD" width="256" height="256">
-      <div class="info">
-        <span class="pill">Coming soon · Em breve</span>
-        <h2>Mach 8 HD</h2>
-        <p class="tag">Retro Arcade Space Shooter</p>
-        <p>Ten ships, nine worlds, ten bosses and 99 achievements — a handcrafted love letter
-        to classic shoot-'em-ups. No ads, no accounts, no tracking. Just you and 1000 km of sky.</p>
-        <p class="pt">Dez naves, nove mundos, dez chefes e 99 conquistas. Sem anúncios, sem
-        contas, sem rastreamento — só você e 1000 km de céu.</p>
-        <!-- TODO (loja): quando o app estiver no ar, acrescentar aqui o link oficial da App Store. -->
-        <a class="btn" href="/mach8hd/">Discover the game · Conheça o jogo →</a>
+<!-- ============ HERO / ATTRACT MODE ============ -->
+<section class="band-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="en">Hadelard Games presents</span><span class="pt">Hadelard Games apresenta</span></p>
+      <h1 class="mega">Mach 8 HD</h1>
+      <p class="tagline"><span class="en">1000 km <span class="hl">straight up.</span></span><span class="pt">1000 km <span class="hl">pra cima.</span></span></p>
+      <p class="lede en">A retro vertical shooter for iPhone &amp; iPad. Nine skies, ten bosses, twelve ships — and a runway that ends in orbit.</p>
+      <p class="lede pt">Um shooter vertical retrô para iPhone e iPad. Nove céus, dez chefes, doze naves — e uma pista que termina em órbita.</p>
+      <div class="hero-cta">
+        <a class="btn" href="mach8hd/"><span class="en">See the game</span><span class="pt">Ver o jogo</span></a>
+        <span class="soon"><span class="en">Coming soon to the <b>App Store</b></span><span class="pt">Em breve na <b>App Store</b></span></span>
       </div>
+      <p class="hero-note en">FREE TO TRY · FULL GAME <b>US$ 9.99</b>, ONCE · NO ADS</p>
+      <p class="hero-note pt">GRÁTIS PARA TESTAR · JOGO COMPLETO <b>US$ 9,99</b>, UMA VEZ SÓ · SEM ANÚNCIOS</p>
+      <div class="altimeter" aria-hidden="true">
+        <span>STUDIO <b>HADELARD GAMES</b></span>
+        <span>BASE <b>BLUMENAU, BRAZIL</b></span>
+        <span>FLIGHT <b>001</b></span>
+      </div>
+    </div>
+    <figure class="cabinet reveal">
+      <div class="marquee"><span>Mach 8 HD</span><span class="dot">●</span><span>Attract mode</span></div>
+      <video autoplay muted loop playsinline preload="auto" poster="assets/img/poster-boss.jpg" width="1280" height="617" aria-label="Mach 8 HD gameplay: boss fight against Colossus">
+        <source src="assets/video-boss.webm" type="video/webm">
+        <source src="assets/video-boss.mp4" type="video/mp4">
+      </video>
+      <figcaption><span class="en">Boss fight — Colossus, final guardian of the 1000 km</span><span class="pt">Luta de chefe — Colossus, guardião final dos 1000 km</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="band-violet">
+  <div class="wrap">
+    <span class="secnum"><span class="en">01 — The studio rule</span><span class="pt">01 — A regra do estúdio</span></span>
+    <p class="manifesto en">Finished games. <span class="y">Paid once.</span><br>Played offline, forever.</p>
+    <p class="manifesto pt">Jogos completos. <span class="y">Pagos uma vez.</span><br>Jogados offline, para sempre.</p>
+    <div class="principles">
+      <span class="principle"><span class="en">Pay once</span><span class="pt">Pague uma vez</span></span>
+      <span class="principle alt"><span class="en">No ads</span><span class="pt">Sem anúncios</span></span>
+      <span class="principle alt2"><span class="en">No tracking</span><span class="pt">Sem rastreio</span></span>
+      <span class="principle"><span class="en">Works offline</span><span class="pt">Funciona offline</span></span>
+      <span class="principle alt"><span class="en">No account</span><span class="pt">Sem conta</span></span>
     </div>
   </div>
+</section>
 
-  <!-- ================= JOGOS ================= -->
-  <section class="block">
-    <h2 class="sec">Our games <span class="sub">Nossos jogos</span></h2>
-    <div class="grid">
-      <a class="card" href="/mach8hd/">
-        <img src="/assets/icon-256.jpg" alt="Ícone do Mach 8 HD" width="256" height="256">
-        <div>
+<!-- ============ JOGOS ============ -->
+<section class="band-deep">
+  <div class="wrap">
+    <span class="secnum"><span class="en">02 — Games</span><span class="pt">02 — Jogos</span></span>
+    <h2 class="mega"><span class="en">The lineup</span><span class="pt">O catálogo</span></h2>
+    <div class="slots" style="margin-top:2.2rem">
+      <article class="slot reveal">
+        <div class="slothead"><span>Slot 01</span><span><b>iPhone &amp; iPad</b></span><span class="en">Coming soon</span><span class="pt">Em breve</span></div>
+        <img src="assets/hero.jpg" alt="Mach 8 HD gameplay: the Ocean world at Mach 1.16" width="1200" height="630" loading="lazy">
+        <div class="slotbody">
           <h3>Mach 8 HD</h3>
-          <p>Retro arcade space shooter · Shooter espacial retrô</p>
-          <p>iPhone &amp; iPad · Free with a one-time full-game unlock · Grátis com desbloqueio único</p>
-          <p><span class="pill">Coming soon · Em breve</span></p>
+          <p class="en">Race from the runway to orbit through 9 worlds and 1000 km of sky. Chunky pixel-3D, ten bosses, a Sport mode with no guns at all — just you and the sky.</p>
+          <p class="pt">Da pista à órbita por 9 mundos e 1000 km de céu. Pixel-3D encorpado, dez chefes e um modo Sport sem arma nenhuma — só você e o céu.</p>
+          <a class="btn ghost" href="mach8hd/"><span class="en">Enter</span><span class="pt">Entrar</span></a>
         </div>
-      </a>
-      <div class="card ghost">
-        <p>Next project in the hangar…<br>Próximo projeto no hangar…</p>
+      </article>
+      <article class="slot forging reveal">
+        <div class="slothead"><span>Slot 02</span><span><b>???</b></span><span class="en">Forging</span><span class="pt">Forjando</span></div>
+        <div class="slotbody">
+          <img src="assets/logo-mono.svg" alt="" width="44" height="59">
+          <h3><span class="en">Something is being forged.</span><span class="pt">Algo está sendo forjado.</span></h3>
+          <p class="en">No title. No date. The sword on our flag is not decoration.</p>
+          <p class="pt">Sem título. Sem data. A espada da nossa bandeira não é enfeite.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTÚDIO ============ -->
+<section class="band-indigo" id="studio">
+  <div class="wrap two-col">
+    <div>
+      <span class="secnum"><span class="en">03 — Studio</span><span class="pt">03 — Estúdio</span></span>
+      <h2 class="mega"><span class="en">One person.<br>One sword.</span><span class="pt">Uma pessoa.<br>Uma espada.</span></h2>
+    </div>
+    <div>
+      <p class="en">Hadelard Games is the one-person studio of <strong>Julio Machado</strong>, in Blumenau, southern Brazil — a software builder who also writes fantasy novels as Hadelard (<em>Shadow of the Hero</em>, <em>The Fragment Saga</em>). The studio carries his pen name; the sword on the flag is the same one from his books, pointed at the sky.</p>
+      <p class="pt">A Hadelard Games é o estúdio de uma pessoa só de <strong>Julio Machado</strong>, em Blumenau, no sul do Brasil — desenvolvedor de software que também escreve romances de fantasia como Hadelard (<em>A Sombra do Herói</em>, <em>A Saga do Fragmento</em>). O estúdio carrega o nome de pena dele; a espada da bandeira é a mesma dos livros, apontada para o céu.</p>
+      <p class="en">Mach 8 HD is the studio's first game — an arcade shooter sold the way games used to be sold: finished, paid once, yours forever. No ads, no accounts, no tracking. When you write to support, the person who answers is the person who made the game.</p>
+      <p class="pt">Mach 8 HD é o primeiro jogo do estúdio — um shooter de fliperama vendido como os jogos eram vendidos antigamente: completo, pago uma vez, seu para sempre. Sem anúncios, sem contas, sem rastreio. Quando você escreve para o suporte, quem responde é a pessoa que fez o jogo.</p>
+      <p><a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="wm">Hadelard Games</p>
+        <p class="en">Finished games. Paid once.<br>Played offline, forever.</p>
+        <p class="pt">Jogos completos. Pagos uma vez.<br>Jogados offline, para sempre.</p>
+      </div>
+      <div>
+        <h4><span class="en">Game</span><span class="pt">Jogo</span></h4>
+        <ul>
+          <li><a href="mach8hd/">Mach 8 HD</a></li>
+          <li><a href="mach8hd/#modes"><span class="en">Modes</span><span class="pt">Modos</span></a></li>
+          <li><a href="mach8hd/#hangar"><span class="en">The 12 ships</span><span class="pt">As 12 naves</span></a></li>
+          <li><a href="mach8hd/#price"><span class="en">Price</span><span class="pt">Preço</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="en">Support</span><span class="pt">Suporte</span></h4>
+        <ul>
+          <li><a href="mach8hd/#support">Support (EN)</a></li>
+          <li><a href="mach8hd/#privacy">Privacy Policy (EN)</a></li>
+          <li><a href="mach8hd/#suporte">Suporte (PT)</a></li>
+          <li><a href="mach8hd/#privacidade">Privacidade (PT)</a></li>
+          <li><a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a></li>
+        </ul>
       </div>
     </div>
-  </section>
+    <div class="foot-base">
+      <span>© 2026 Hadelard Games · Blumenau, Brazil</span>
+      <span class="en">Designed, built and shipped by one person.</span><span class="pt">Desenhado, construído e publicado por uma pessoa só.</span>
+    </div>
+  </div>
+</footer>
 
-  <!-- ================= ESTÚDIO ================= -->
-  <section class="block">
-    <h2 class="sec">The studio <span class="sub">O estúdio</span></h2>
-    <p class="lead">
-      Hadelard Games is an independent studio from Brazil making games the fair way:
-      no ads, no tracking, no accounts — games that work fully offline and respect the
-      person on the other side of the screen. Our first title, <strong>Mach 8 HD</strong>,
-      was born as a tiny PICO-8 cartridge and grew into a full HD adventure.
-    </p>
-    <p class="lead pt-text">
-      A Hadelard Games é um estúdio independente brasileiro que faz jogos do jeito justo:
-      sem anúncios, sem rastreamento, sem contas — jogos 100% offline, que respeitam quem
-      está do outro lado da tela. Nosso primeiro título, o <strong>Mach 8 HD</strong>,
-      nasceu como um pequeno cartucho de PICO-8 e cresceu até virar uma aventura completa em HD.
-    </p>
-  </section>
-
-  <footer>
-    <p>Suporte · Support: <a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a></p>
-    <p>© 2026 Hadelard Games</p>
-  </footer>
-</main>
+<script src="assets/lang.js" defer></script>
 </body>
 </html>

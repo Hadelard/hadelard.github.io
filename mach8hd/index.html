@@ -1,306 +1,336 @@
 <!DOCTYPE html>
-<!--
-  Mach 8 HD — landing page oficial + Privacy Policy & Support (Hadelard Games)
-  https://hadelard.com.br/mach8hd/
-  Página única bilíngue (EN principal + PT). As seções jurídicas ficam no fim,
-  com as âncoras da ficha da App Store:
-    EN: #privacy / #support  ·  PT: #privacidade / #suporte
-  NÃO alterar o texto das seções #privacy/#support/#privacidade/#suporte sem
-  atualizar a ficha — elas são as URLs oficiais de privacidade e suporte.
-  O selo "Coming soon on the App Store" é um placeholder: quando o app estiver
-  no ar, trocar o bloco .store-badge pelo link oficial da App Store.
--->
-<html lang="en">
+<html lang="en" data-lang="en"
+  data-title-en="Mach 8 HD — 1000 km straight up | Hadelard Games"
+  data-title-pt="Mach 8 HD — 1000 km pra cima | Hadelard Games"
+  data-desc-en="Mach 8 HD is a retro vertical shooter for iPhone & iPad: 9 worlds, 1000 km, 10 bosses, 12 ships, 99 achievements. Free to try; unlock the full game once for US$ 9.99. No ads, no tracking, works offline."
+  data-desc-pt="Mach 8 HD é um shooter vertical retrô para iPhone e iPad: 9 mundos, 1000 km, 10 chefes, 12 naves, 99 conquistas. Grátis para testar; desbloqueie o jogo completo uma vez por US$ 9,99. Sem anúncios, sem rastreio, funciona offline.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mach 8 HD — Retro Arcade Space Shooter | Hadelard Games</title>
-<meta name="description" content="Mach 8 HD is a retro arcade space shooter: 10 ships, 9 worlds, 10 bosses and 99 achievements. No ads, no accounts, no tracking — 100% offline. Coming soon to the App Store.">
+<title>Mach 8 HD — 1000 km straight up | Hadelard Games</title>
+<meta name="description" content="Mach 8 HD is a retro vertical shooter for iPhone & iPad: 9 worlds, 1000 km, 10 bosses, 12 ships, 99 achievements. Free to try; unlock the full game once for US$ 9.99. No ads, no tracking, works offline.">
+<script>
+document.documentElement.classList.add('js');
+(function(){var h=(location.hash||'').replace('#','');var m={privacy:'en',support:'en',privacidade:'pt',suporte:'pt'};var l=m[h];if(!l){try{l=localStorage.getItem('hg-lang')}catch(e){}}if(l!=='pt')l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l==='pt'?'pt-BR':'en');})();
+</script>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mach 8 HD — Retro Arcade Space Shooter">
-<meta property="og:description" content="Ten ships, nine worlds, ten bosses, 99 achievements. A handcrafted love letter to classic shoot-'em-ups. No ads, no accounts, no tracking.">
+<meta property="og:site_name" content="Hadelard Games">
+<meta property="og:title" content="Mach 8 HD — 1000 km straight up">
+<meta property="og:description" content="A retro vertical shooter for iPhone & iPad. 9 worlds · 10 bosses · 12 ships · 99 achievements. Free to try, unlock once.">
 <meta property="og:url" content="https://hadelard.com.br/mach8hd/">
 <meta property="og:image" content="https://hadelard.com.br/assets/og.jpg">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<style>
-  :root{
-    --bg:#070418; --bg2:#120833; --panel:#0d1030; --panel2:#11163c;
-    --ink:#eef1ff; --muted:#a7add6; --cyan:#3ee6ff; --magenta:#ff3ec8;
-    --amber:#ffb02e; --line:rgba(62,230,255,.28);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; color:var(--ink); line-height:1.6;
-    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:
-      radial-gradient(60rem 30rem at 85% -5%, rgba(255,62,200,.16), transparent 60%),
-      radial-gradient(50rem 26rem at 8% 0%, rgba(62,230,255,.14), transparent 60%),
-      linear-gradient(180deg, var(--bg2), var(--bg) 34rem);
-    background-color:var(--bg);
-  }
-  a{color:var(--cyan)}
-  img{max-width:100%; display:block}
-  .wrap{max-width:68rem; margin:0 auto; padding:0 1.1rem}
-
-  /* ---------- top bar ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
-    background:rgba(7,4,24,.78); border-bottom:1px solid var(--line);
-  }
-  .topbar .wrap{display:flex; align-items:center; gap:1rem; padding-top:.55rem; padding-bottom:.55rem; flex-wrap:wrap}
-  .brand{font-weight:800; letter-spacing:.14em; font-size:.85rem; text-decoration:none; color:var(--ink)}
-  .brand b{background:linear-gradient(90deg,var(--cyan),var(--magenta)); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .topbar nav{margin-left:auto; display:flex; gap:1rem; flex-wrap:wrap; font-size:.9rem}
-  .topbar nav a{color:var(--muted); text-decoration:none}
-  .topbar nav a:hover{color:var(--cyan)}
-
-  /* ---------- hero ---------- */
-  .hero{text-align:center; padding:3.2rem 0 1.6rem}
-  .hero .icon{
-    width:11.5rem; height:11.5rem; margin:0 auto 1.2rem; border-radius:24%;
-    box-shadow:0 0 0 2px var(--line), 0 0 3.2rem rgba(255,62,200,.45), 0 0 5.5rem rgba(62,230,255,.30);
-  }
-  .hero h1{
-    margin:0; font-size:clamp(2.6rem, 8vw, 4.6rem); font-weight:900; letter-spacing:.06em; line-height:1.02;
-    background:linear-gradient(92deg, var(--cyan) 5%, #8ab6ff 38%, var(--magenta) 95%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 0 2.2rem rgba(62,230,255,.12);
-  }
-  .tagline{font-size:clamp(1.15rem,3.4vw,1.6rem); font-weight:700; letter-spacing:.22em; text-transform:uppercase; margin:.7rem 0 .2rem}
-  .tagline-pt{color:var(--muted); letter-spacing:.18em; text-transform:uppercase; font-size:.85rem; margin:0}
-  .pitch{max-width:44rem; margin:1.3rem auto 0; font-size:1.06rem}
-  .pitch .pt{display:block; color:var(--muted); font-size:.97rem; margin-top:.55rem}
-  .store-badge{
-    display:inline-flex; align-items:center; gap:.7rem; margin-top:1.7rem;
-    padding:.65rem 1.3rem; border:1.5px solid var(--line); border-radius:.9rem;
-    background:linear-gradient(180deg, rgba(62,230,255,.10), rgba(255,62,200,.08));
-    color:var(--ink); text-align:left;
-  }
-  .store-badge svg{flex:none}
-  .store-badge small{display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-  .store-badge strong{font-size:1.12rem; letter-spacing:.02em}
-  .stats{display:flex; flex-wrap:wrap; gap:.55rem; justify-content:center; margin:1.8rem auto 0; max-width:46rem}
-  .chip{
-    border:1px solid var(--line); border-radius:99rem; padding:.32rem .85rem;
-    font-size:.86rem; background:rgba(13,16,48,.66); color:var(--ink); white-space:nowrap;
-  }
-  .chip b{color:var(--amber)}
-  .hero-shot{margin:2.2rem auto 0; max-width:68rem}
-  .hero-shot img{border-radius:1rem; border:1px solid var(--line); box-shadow:0 1.2rem 3.5rem rgba(0,0,0,.55)}
-
-  /* ---------- sections ---------- */
-  section.block{padding:2.6rem 0 .4rem}
-  h2.sec{
-    font-size:clamp(1.5rem,4.5vw,2.1rem); margin:0 0 .3rem; letter-spacing:.08em; text-transform:uppercase;
-  }
-  h2.sec .pt{display:block; font-size:.92rem; color:var(--muted); letter-spacing:.14em; margin-top:.25rem}
-  .lead{max-width:46rem}
-  .pt-text{color:var(--muted)}
-  .grid{display:grid; gap:1rem; margin-top:1.4rem}
-  @media(min-width:40rem){ .grid.cols2{grid-template-columns:1fr 1fr} }
-  @media(min-width:56rem){ .grid.cols4{grid-template-columns:repeat(4,1fr)} .grid.cols2{grid-template-columns:1fr 1fr} }
-  .card{
-    background:linear-gradient(180deg, var(--panel2), var(--panel));
-    border:1px solid var(--line); border-radius:1rem; padding:1.15rem 1.2rem 1.05rem;
-  }
-  .card h3{margin:.1rem 0 .45rem; font-size:1.08rem; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan)}
-  .card p{margin:.3rem 0; font-size:.96rem}
-  .card p.pt{color:var(--muted); font-size:.9rem}
-
-  .gallery{display:grid; gap:1rem; margin-top:1.4rem}
-  @media(min-width:48rem){ .gallery{grid-template-columns:1fr 1fr} }
-  .gallery figure{margin:0}
-  .gallery img{border-radius:.8rem; border:1px solid var(--line)}
-  .gallery figcaption{color:var(--muted); font-size:.88rem; margin-top:.45rem; text-align:center}
-
-  .unlock{
-    margin-top:1.4rem; border:1px solid rgba(255,176,46,.45); border-radius:1rem;
-    background:linear-gradient(180deg, rgba(255,176,46,.10), rgba(255,62,200,.06));
-    padding:1.4rem 1.3rem;
-  }
-  .unlock h3{margin:.1rem 0 .5rem; font-size:1.25rem}
-  .unlock .price{color:var(--amber); font-weight:800}
-  .ticks{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-size:.93rem}
-  .ticks span::before{content:"✓ "; color:var(--cyan); font-weight:700}
-
-  /* ---------- legal ---------- */
-  .legal{margin-top:3.2rem; border-top:1px dashed rgba(167,173,214,.4); padding-top:.6rem}
-  .legal section{padding-top:1.2rem}
-  .legal h2{margin-top:2.2rem; border-bottom:2px solid var(--cyan); padding-bottom:.25rem; font-size:1.45rem}
-  .legal h3{margin-top:1.4rem}
-  .legal .lang{border-top:1px dashed rgba(167,173,214,.4); margin-top:2.6rem}
-  footer{text-align:center; color:var(--muted); font-size:.9rem; margin:3.4rem 0 2.6rem}
-  footer a{color:var(--muted)}
-</style>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/big-shoulders-display-900-latin.woff2">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <a class="brand" href="/">HADELARD <b>GAMES</b></a>
-    <nav>
-      <a href="#about">The Game</a>
-      <a href="#modes">Modes</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#support">Support</a>
-      <a href="#privacidade">PT</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="Hadelard Games">
+      <img src="../assets/logo.svg" alt="" width="26" height="35">
+      <span class="wm">HADELARD<small>GAMES</small></span>
+    </a>
+    <nav class="topnav">
+      <a class="navlink" href="../"><span class="en">Studio</span><span class="pt">Estúdio</span></a>
+      <a class="navlink keep" href="#support"><span class="en">Support</span><span class="pt">Suporte</span></a>
+      <span class="langtoggle" role="group" aria-label="Language / Idioma">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+        <button type="button" data-setlang="pt" aria-pressed="false">PT</button>
+      </span>
     </nav>
   </div>
-</div>
+</header>
 
-<main class="wrap">
-
-  <!-- ================= HERO ================= -->
-  <div class="hero">
-    <img class="icon" src="/assets/icon-512.jpg" alt="Mach 8 HD icon — a ship flying toward a neon portal" width="512" height="512">
-    <h1>MACH 8 HD</h1>
-    <p class="tagline">Retro Arcade Space Shooter</p>
-    <p class="tagline-pt">Shooter espacial retrô</p>
-    <p class="pitch">
-      Ten ships, nine worlds, ten bosses, 99 achievements — a handcrafted love letter to
-      classic shoot-'em-ups. No ads, no accounts, no tracking. Just you and 1000&nbsp;km of sky.
-      <span class="pt">Dez naves, nove mundos, dez chefes e 99 conquistas — uma carta de amor
-      artesanal aos shoot-'em-ups clássicos. Sem anúncios, sem contas. Só você e 1000&nbsp;km de céu.</span>
-    </p>
-
-    <!-- TODO (loja): quando o app estiver no ar, trocar este selo pelo link oficial da App Store. -->
-    <div class="store-badge" role="note" aria-label="Coming soon on the App Store">
-      <svg width="26" height="26" viewBox="0 0 384 512" fill="#eef1ff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-      <span>
-        <small>Coming soon on the · Em breve na</small>
-        <strong>App Store</strong>
-      </span>
+<!-- ============ HERO ============ -->
+<section class="band-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="en">Flight 001 · Hadelard Games</span><span class="pt">Voo 001 · Hadelard Games</span></p>
+      <h1 class="mega">Mach 8 HD</h1>
+      <p class="tagline"><span class="en">1000 km <span class="hl">straight up.</span></span><span class="pt">1000 km <span class="hl">pra cima.</span></span></p>
+      <p class="lede en">A retro vertical shooter for iPhone &amp; iPad. Blast off from a runway at sea level and fight your way to orbit — nine skies, ten bosses, one pilot: you.</p>
+      <p class="lede pt">Um shooter vertical retrô para iPhone e iPad. Decole de uma pista ao nível do mar e lute até a órbita — nove céus, dez chefes, um piloto: você.</p>
+      <div class="hero-cta">
+        <span class="soon"><span class="en">Coming soon to the <b>App Store</b></span><span class="pt">Em breve na <b>App Store</b></span></span>
+        <a class="btn ghost" href="#price"><span class="en">The deal</span><span class="pt">A oferta</span></a>
+      </div>
+      <p class="hero-note en">FREE TO TRY · UNLOCK ONCE, <b>US$ 9.99</b> · YOURS FOREVER</p>
+      <p class="hero-note pt">GRÁTIS PARA TESTAR · DESBLOQUEIE UMA VEZ, <b>US$ 9,99</b> · SEU PARA SEMPRE</p>
+      <div class="altimeter" aria-hidden="true">
+        <span>PLATFORM <b>iPHONE &amp; iPAD</b></span>
+        <span>CEILING <b>1000 KM</b></span>
+        <span>STATUS <b>COMING SOON</b></span>
+      </div>
     </div>
+    <figure class="cabinet reveal">
+      <div class="marquee"><span>Mach 8 HD</span><span class="dot">●</span><span class="en">Stage transition</span><span class="pt">Transição de fase</span></div>
+      <video autoplay muted loop playsinline preload="auto" poster="../assets/img/poster-trans.jpg" width="1152" height="555" aria-label="Mach 8 HD gameplay: crossing from the Ocean world into the Desert world">
+        <source src="../assets/video-trans.webm" type="video/webm">
+        <source src="../assets/video-trans.mp4" type="video/mp4">
+      </video>
+      <figcaption><span class="en">Ocean → Desert — every stage is a new sky</span><span class="pt">Oceano → Deserto — cada fase é um céu novo</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-    <div class="stats">
-      <span class="chip"><b>10</b> ships · naves</span>
-      <span class="chip"><b>9</b> worlds · mundos</span>
-      <span class="chip"><b>10</b> bosses · chefes</span>
-      <span class="chip"><b>99</b> achievements · conquistas</span>
-      <span class="chip"><b>1000 km</b> of sky · de céu</span>
-      <span class="chip"><b>100%</b> offline</span>
+<!-- ============ FICHA HUD ============ -->
+<section class="band-deep" style="padding-top:3.2rem;padding-bottom:3.2rem">
+  <div class="wrap">
+    <div class="specstrip" role="list" aria-label="Mach 8 HD in numbers">
+      <div class="spec" role="listitem"><span class="num" data-count="9">9</span><span class="lbl"><span class="en">Worlds</span><span class="pt">Mundos</span></span></div>
+      <div class="spec" role="listitem"><span class="num" data-count="1000">1000</span><span class="lbl"><span class="en">Km of climb</span><span class="pt">Km de subida</span></span></div>
+      <div class="spec" role="listitem"><span class="num" data-count="10">10</span><span class="lbl"><span class="en">Bosses</span><span class="pt">Chefes</span></span></div>
+      <div class="spec" role="listitem"><span class="num" data-count="12">12</span><span class="lbl"><span class="en">Ships</span><span class="pt">Naves</span></span></div>
+      <div class="spec" role="listitem"><span class="num" data-count="99">99</span><span class="lbl"><span class="en">Achievements</span><span class="pt">Conquistas</span></span></div>
     </div>
   </div>
+</section>
 
-  <figure class="hero-shot">
-    <img src="/assets/hero.jpg" alt="Mach 8 HD gameplay over the Ocean world — the ship smashing through columns at Mach 1.42" width="1920" height="884">
-  </figure>
+<!-- ============ GALERIA ============ -->
+<section class="band-indigo">
+  <div class="wrap">
+    <span class="secnum"><span class="en">01 — The skies</span><span class="pt">01 — Os céus</span></span>
+    <h2 class="mega"><span class="en">Nine worlds of sky</span><span class="pt">Nove mundos de céu</span></h2>
+    <p class="lede en">Real screenshots, straight from the game. Drag sideways — every world changes the sky, the ground and the fight.</p>
+    <p class="lede pt">Capturas reais, direto do jogo. Arraste para o lado — cada mundo muda o céu, o chão e a luta.</p>
+    <div class="rail" style="margin-top:2rem">
+      <figure>
+        <img src="../assets/shot-01.jpg" alt="Mach 8 HD title screen with the portal ring" width="1200" height="553" loading="lazy">
+        <figcaption><span class="en">Title — insert no coin</span><span class="pt">Título — sem ficha</span><b>01</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/shot-03.jpg" alt="Ocean world gameplay at Mach 1.16" width="1200" height="553" loading="lazy">
+        <figcaption><span class="en">Ocean — from runway to orbit</span><span class="pt">Oceano — da pista à órbita</span><b>02</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/shot-05.jpg" alt="Desert world gameplay at sunset" width="1200" height="553" loading="lazy">
+        <figcaption><span class="en">Desert — hot sand</span><span class="pt">Deserto — areia quente</span><b>03</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/shot-06.jpg" alt="Night City world gameplay" width="1200" height="553" loading="lazy">
+        <figcaption><span class="en">Night City — every world a fight</span><span class="pt">Cidade Noturna — cada mundo, uma luta</span><b>04</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/shot-04.jpg" alt="Boss fight against Colossus above Earth" width="1200" height="553" loading="lazy">
+        <figcaption><span class="en">Colossus — the final guardian</span><span class="pt">Colossus — o guardião final</span><b>05</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/shot-02.jpg" alt="Hangar screen showing the Fênix ship" width="1200" height="553" loading="lazy">
+        <figcaption><span class="en">Hangar — 12 ships to master</span><span class="pt">Hangar — 12 naves para dominar</span><b>06</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="block" id="about">
-    <h2 class="sec">Fly to 1000 km <span class="pt">Voe até 1000 km</span></h2>
-    <p class="lead">
-      Mach 8 HD is a vertical-scrolling space shooter that was born as a tiny PICO-8 cartridge
-      and grew into a full HD adventure. Cross <strong>9 worlds</strong> — from the Green Planet
-      to the Neon Orbit — as the Mach rises and every whole Mach opens a new stage. Reach
-      1000&nbsp;km and your ship's own boss awaits.
-    </p>
-    <p class="lead">
-      Unlock <strong>10 ships</strong> with your longest flights, from the balanced Falcon to
-      the Phoenix that rises from the ashes once per flight — each with its own stats and a
-      unique ability. Your shield is your life: fill the SUPER bar for 4 seconds of
-      invincibility, roll to deflect enemy shots, chain combos, and hunt the lit lenses —
-      the only weak points of the <strong>10 bosses</strong>.
-    </p>
-    <p class="lead pt-text">
-      O Mach 8 HD é um shooter espacial de rolagem vertical que nasceu como um pequeno
-      cartucho de PICO-8 e cresceu até virar uma aventura completa em HD. Atravesse
-      <strong>9 mundos</strong> — do Planeta Verde à Órbita Neon — libere <strong>10 naves</strong>
-      com habilidades únicas e chegue aos 1000&nbsp;km, onde o chefe da sua nave espera.
-    </p>
-  </section>
-
-  <!-- ================= MODES ================= -->
-  <section class="block" id="modes">
-    <h2 class="sec">Four modes <span class="pt">Quatro modos</span></h2>
-    <div class="grid cols4">
-      <div class="card">
-        <h3>Campaign</h3>
-        <p>9 worlds to 1000 km and your ship's boss at the end. Fallen? Continue from the start of the stage.</p>
-        <p class="pt"><strong>Campanha</strong> — 9 mundos até 1000 km e o chefe da sua nave no fim. Caiu? Continue do início da fase.</p>
+<!-- ============ CHEFES ============ -->
+<section class="band-violet">
+  <div class="wrap">
+    <span class="secnum"><span class="en">02 — Bosses</span><span class="pt">02 — Chefes</span></span>
+    <h2 class="mega"><span class="en">Ten bosses.<br>No mercy.</span><span class="pt">Dez chefes.<br>Sem piedade.</span></h2>
+    <div class="two-col" style="margin-top:2rem;align-items:center">
+      <div>
+        <p class="en">Every world ends with a guardian — from the first gunship over the ocean to <strong>Colossus</strong>, the fortress that waits at the top of the sky. Bosses change shape mid-fight: blow the engines off, crack the core, finish the job.</p>
+        <p class="pt">Cada mundo termina com um guardião — da primeira nave de guerra sobre o oceano ao <strong>Colossus</strong>, a fortaleza que espera no topo do céu. Os chefes mudam de forma no meio da luta: arranque os motores, rache o núcleo, termine o serviço.</p>
+        <p class="en">And when the campaign is over, Bosses mode lines all ten up, back to back, for a pure endurance run.</p>
+        <p class="pt">E quando a campanha acaba, o modo Chefes enfileira os dez, um atrás do outro, numa prova pura de resistência.</p>
       </div>
-      <div class="card">
-        <h3>Endless</h3>
-        <p>No end in the Neon Orbit: past Mach 8, every 100 km the enemies grow stronger. How far can you go?</p>
-        <p class="pt"><strong>Infinito</strong> — sem fim na Órbita Neon: depois do Mach 8, a cada 100 km os inimigos ficam mais fortes.</p>
-      </div>
-      <div class="card">
+      <figure class="cabinet reveal">
+        <div class="marquee"><span>Boss 10 / 10</span><span class="dot">●</span><span>Colossus</span></div>
+        <video muted loop playsinline preload="none" data-lazyplay poster="../assets/img/poster-boss.jpg" width="1280" height="617" aria-label="Boss fight against Colossus">
+          <source src="../assets/video-boss.webm" type="video/webm">
+          <source src="../assets/video-boss.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="en">Colossus — blow the engines, crack the core</span><span class="pt">Colossus — arranque os motores, rache o núcleo</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODOS ============ -->
+<section class="band-indigo" id="modes">
+  <div class="wrap">
+    <span class="secnum"><span class="en">03 — Game select</span><span class="pt">03 — Seleção de modo</span></span>
+    <h2 class="mega"><span class="en">Four ways up</span><span class="pt">Quatro jeitos de subir</span></h2>
+    <div class="modes" style="margin-top:2.2rem">
+      <article class="mode reveal">
+        <span class="tag"><span class="en">The story</span><span class="pt">A história</span></span>
+        <h3><span class="en">Campaign</span><span class="pt">Campanha</span></h3>
+        <p class="en">The full climb: 9 worlds, 1000 km, 10 bosses. Unlock ships as you rise — every 100 km, the sky gets meaner and better armed.</p>
+        <p class="pt">A subida completa: 9 mundos, 1000 km, 10 chefes. Desbloqueie naves conforme sobe — a cada 100 km, o céu fica mais malvado e mais armado.</p>
+      </article>
+      <article class="mode reveal">
+        <span class="tag"><span class="en">No finish line</span><span class="pt">Sem linha de chegada</span></span>
+        <h3><span class="en">Endless</span><span class="pt">Infinito</span></h3>
+        <p class="en">How far can you go? An endless climb against your own best distance, with the sky throwing everything it has.</p>
+        <p class="pt">Até onde você vai? Uma subida sem fim contra a sua melhor distância, com o céu jogando tudo o que tem.</p>
+      </article>
+      <article class="mode spot reveal">
+        <span class="tag"><span class="en">The signature mode</span><span class="pt">O modo assinatura</span></span>
         <h3>Sport</h3>
-        <p>No shooting, no enemies: pure dodging in the stadium, lap after lap. Roll sideways through the slits and brake to survive.</p>
-        <p class="pt"><strong>Esporte</strong> — sem tiro nem inimigos: só desvio no estádio, volta após volta.</p>
-      </div>
-      <div class="card">
-        <h3>Bosses</h3>
-        <p>A rematch against your ship's boss, whenever you want it. Your best time counts.</p>
-        <p class="pt"><strong>Chefes</strong> — revanche contra o chefe da nave, quando você quiser. Vale o seu melhor tempo.</p>
-      </div>
+        <p class="en">No guns — just you and the sky. A pure time trial through every world: thread the obstacles, chase the perfect line, beat the clock.</p>
+        <p class="pt">Sem armas — só você e o céu. Contrarrelógio puro por todos os mundos: costure os obstáculos, persiga a linha perfeita, vença o relógio.</p>
+      </article>
+      <article class="mode reveal">
+        <span class="tag"><span class="en">Endurance</span><span class="pt">Resistência</span></span>
+        <h3><span class="en">Bosses</span><span class="pt">Chefes</span></h3>
+        <p class="en">All ten guardians, back to back, no runway in between. For pilots who finished the campaign and came back hungry.</p>
+        <p class="pt">Os dez guardiões, um atrás do outro, sem pista no meio. Para pilotos que terminaram a campanha e voltaram com fome.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================= SCREENSHOTS ================= -->
-  <section class="block" id="screenshots">
-    <h2 class="sec">Screenshots <span class="pt">Capturas de tela</span></h2>
-    <div class="gallery">
-      <figure>
-        <img src="/assets/shot-01.jpg" alt="Hangar in the Desert world — the Falcon selected, with its stats and the four modes" loading="lazy" width="1280" height="589">
-        <figcaption>The hangar — pick your ship · O hangar — escolha sua nave</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/shot-02.jpg" alt="Hangar with the Phoenix selected over the Ocean world" loading="lazy" width="1280" height="589">
-        <figcaption>The Phoenix, reborn from the ashes · A Fênix, renascida das chamas</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/shot-03.jpg" alt="Gameplay over the Ocean world — smashing through columns with the SUPER bar charging" loading="lazy" width="1280" height="589">
-        <figcaption>Ocean world, full speed · Mundo Oceano, velocidade total</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/shot-04.jpg" alt="Intense gameplay with the SUPER bar full among asteroids and columns" loading="lazy" width="1280" height="589">
-        <figcaption>SUPER charged — smash through · SUPER cheio — atravesse tudo</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/shot-05.jpg" alt="Boss fight against the Colossus above Earth, its weak-point lenses glowing pink" loading="lazy" width="1280" height="589">
-        <figcaption>Colossus, the boss at 1000 km · Colossus, o chefe dos 1000 km</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/shot-06.jpg" alt="The built-in Pilot's Guide index around the planet" loading="lazy" width="1280" height="589">
-        <figcaption>The built-in Pilot's Guide · O Guia do Piloto embutido</figcaption>
-      </figure>
+<!-- ============ HANGAR ============ -->
+<section class="band-deep" id="hangar">
+  <div class="wrap">
+    <span class="secnum"><span class="en">04 — Hangar</span><span class="pt">04 — Hangar</span></span>
+    <h2 class="mega"><span class="en">12 ships</span><span class="pt">12 naves</span></h2>
+    <p class="lede en">Ten ships are earned by climbing — a new one roughly every 100 km. Two more are exclusive to the full game, and they are yours the second you unlock it: no grind, no waiting.</p>
+    <p class="lede pt">Dez naves se conquistam subindo — uma nova a cada 100 km, mais ou menos. Duas são exclusivas do jogo completo, e são suas no segundo em que você desbloqueia: sem grind, sem espera.</p>
+    <img class="kicker-img reveal" src="../assets/shot-02.jpg" alt="Hangar screen: the Fênix in the hangar" width="1200" height="553" loading="lazy" style="margin:2rem 0">
+    <div class="roster">
+      <div class="ship"><span class="no">01</span><span class="nm">Falcão</span><span class="ab en">Balanced and reliable — your first wings.</span><span class="ab pt">Equilibrada e confiável — suas primeiras asas.</span></div>
+      <div class="ship"><span class="no">02</span><span class="nm">Vespa</span><span class="ab en">Blistering rapid fire.</span><span class="ab pt">Tiro rápido fulminante.</span></div>
+      <div class="ship"><span class="no">03</span><span class="nm">Arraia</span><span class="ab en">Shield magnet, wide pickup radius.</span><span class="ab pt">Ímã de escudo, raio de coleta amplo.</span></div>
+      <div class="ship"><span class="no">04</span><span class="nm">Tridente</span><span class="ab en">Triple-shot spread.</span><span class="ab pt">Tiro triplo aberto.</span></div>
+      <div class="ship"><span class="no">05</span><span class="nm">Cometa</span><span class="ab en">Small, nimble, hard to hit.</span><span class="ab pt">Pequena, ágil, difícil de acertar.</span></div>
+      <div class="ship"><span class="no">06</span><span class="nm">Fênix</span><span class="ab en">Rises from the ashes — once per flight.</span><span class="ab pt">Renasce das cinzas — uma vez por voo.</span></div>
+      <div class="ship"><span class="no">07</span><span class="nm">Martelo</span><span class="ab en">Armored and heavy.</span><span class="ab pt">Blindada e pesada.</span></div>
+      <div class="ship"><span class="no">08</span><span class="nm">Disco</span><span class="ab en">Regenerating shield.</span><span class="ab pt">Escudo regenerativo.</span></div>
+      <div class="ship"><span class="no">09</span><span class="nm">Corvo</span><span class="ab en">Shadowy and precise.</span><span class="ab pt">Sombria e precisa.</span></div>
+      <div class="ship"><span class="no">10</span><span class="nm">Mach-X</span><span class="ab en">The definitive machine, at the top of the sky.</span><span class="ab pt">A máquina definitiva, no topo do céu.</span></div>
+      <div class="ship excl"><span class="no">11</span><span class="nm">Libélula</span><span class="ab en">Lightning-fast — pure reflexes, paper armor.</span><span class="ab pt">Veloz como um raio — puro reflexo, blindagem de papel.</span><span class="excltag"><span class="en">Full game</span><span class="pt">Jogo completo</span></span></div>
+      <div class="ship excl"><span class="no">12</span><span class="nm">Touro</span><span class="ab en">Unstoppable — heavy armor that flies through trouble.</span><span class="ab pt">Imparável — blindagem pesada que atravessa o problema voando.</span><span class="excltag"><span class="en">Full game</span><span class="pt">Jogo completo</span></span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================= UNLOCK / FAIR ================= -->
-  <section class="block" id="unlock">
-    <h2 class="sec">Free to start, fair forever <span class="pt">Grátis para começar, justo para sempre</span></h2>
-    <div class="unlock">
-      <h3>Play the first stages free — unlock the full game once: <span class="price">US$ 9.99</span></h3>
-      <p>
-        Mach 8 HD is <strong>free to download</strong> with the first two stages open. A single
-        one-time purchase — the <strong>Full Game Unlock</strong> — opens everything, forever:
-        all 9 worlds, 10 ships, every mode and all 99 achievements, with future updates included.
-        No subscription, no consumables, no ads. Ever.
-      </p>
-      <p class="pt-text">
-        O download é <strong>grátis</strong>, com as duas primeiras fases abertas. Um pagamento
-        único — o <strong>Desbloqueio do Jogo Completo</strong> — libera tudo, para sempre:
-        os 9 mundos, as 10 naves, todos os modos e as 99 conquistas, com atualizações futuras
-        incluídas. Sem assinatura, sem consumíveis, sem anúncios. Nunca.
-      </p>
-      <div class="ticks">
-        <span>No ads · Sem anúncios</span>
-        <span>No accounts · Sem contas</span>
-        <span>No tracking · Sem rastreamento</span>
-        <span>100% offline</span>
-        <span>Bluetooth controllers · Controles Bluetooth</span>
-        <span>English + Português</span>
+<!-- ============ ORIGEM + HD/RETRO + CONTROLES ============ -->
+<section class="band-violet" id="origin">
+  <div class="wrap">
+    <span class="secnum"><span class="en">05 — Origin</span><span class="pt">05 — Origem</span></span>
+    <h2 class="mega"><span class="en">Born as a PICO-8 cartridge</span><span class="pt">Nasceu como cartucho de PICO-8</span></h2>
+    <div class="two-col" style="margin-top:1.6rem">
+      <div>
+        <p class="en">Mach 8 began as a tiny game squeezed into a fantasy console — a few thousand tokens, 16 colors, pure arcade instinct. The HD remake keeps the soul and rebuilds everything else: real 3D space, chunky pixel art, an original synthwave soundtrack.</p>
+        <p class="pt">Mach 8 nasceu como um joguinho espremido num console de fantasia — poucos milhares de tokens, 16 cores, instinto puro de fliperama. O remake HD mantém a alma e reconstrói todo o resto: espaço 3D de verdade, pixel art encorpada, trilha synthwave original.</p>
+        <p class="en">Can't let go of the old look? Neither could we. Switch between HD and Retro visuals any time — drag the handle:</p>
+        <p class="pt">Não consegue largar o visual antigo? A gente também não. Alterne entre os visuais HD e Retro quando quiser — arraste a alça:</p>
+      </div>
+      <div class="compare reveal">
+        <img src="../assets/img/retro.jpg" alt="Ocean world in Retro visuals" width="1280" height="590" loading="lazy">
+        <div class="top-img"><img src="../assets/img/hd.jpg" alt="Ocean world in HD visuals" width="1280" height="590" loading="lazy"></div>
+        <span class="corner l">HD</span><span class="corner r">Retro</span>
+        <div class="handle" style="left:calc(55% - 2px)"></div>
+        <input type="range" min="0" max="100" value="55" aria-label="Compare HD and Retro visuals / Comparar visuais HD e Retro">
       </div>
     </div>
-  </section>
+    <div class="specstrip four" style="margin-top:2.6rem">
+      <div class="spec"><span class="num" style="font-size:1.5rem"><span class="en">TOUCH</span><span class="pt">TOQUE</span></span><span class="lbl"><span class="en">Customizable on-screen buttons</span><span class="pt">Botões na tela personalizáveis</span></span></div>
+      <div class="spec"><span class="num" style="font-size:1.5rem"><span class="en">PAD</span><span class="pt">CONTROLE</span></span><span class="lbl"><span class="en">Bluetooth controllers supported</span><span class="pt">Controles Bluetooth suportados</span></span></div>
+      <div class="spec"><span class="num" style="font-size:1.5rem">60<span style="font-size:1rem">/30</span></span><span class="lbl"><span class="en">FPS — smooth or battery-saver</span><span class="pt">FPS — fluidez ou economia de bateria</span></span></div>
+      <div class="spec"><span class="num" style="font-size:1.5rem">HD<span style="font-size:1rem">/</span>RETRO</span><span class="lbl"><span class="en">Two looks, switch anytime</span><span class="pt">Dois visuais, troque quando quiser</span></span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ================= LEGAL (texto oficial — não editar) ================= -->
-  <div class="legal">
+<!-- ============ PREÇO (papel) ============ -->
+<section class="band-paper" id="price">
+  <div class="wrap">
+    <span class="secnum"><span class="en">06 — The deal</span><span class="pt">06 — A oferta</span></span>
+    <h2 class="mega"><span class="en">Nine skies. Ten bosses.<br>One coin.</span><span class="pt">Nove céus. Dez chefes.<br>Uma ficha.</span></h2>
+    <div class="pricegrid">
+      <div class="pricecard">
+        <span class="ptag"><span class="en">Free to try</span><span class="pt">Grátis para testar</span></span>
+        <p class="amount">US$ 0</p>
+        <ul>
+          <li class="en">Stages 1–2 of the Campaign</li><li class="pt">Fases 1–2 da Campanha</li>
+          <li class="en">Your first ship, the Falcão</li><li class="pt">Sua primeira nave, a Falcão</li>
+          <li class="en">No ads, no timers, no energy bars</li><li class="pt">Sem anúncios, sem timers, sem barrinha de energia</li>
+        </ul>
+      </div>
+      <div class="pricecard full">
+        <span class="ptag"><span class="en">Full game — one unlock</span><span class="pt">Jogo completo — um desbloqueio</span></span>
+        <p class="amount">US$ 9.99</p>
+        <ul>
+          <li class="en">All 9 worlds and the full 1000 km</li><li class="pt">Os 9 mundos e os 1000 km completos</li>
+          <li class="en">All 4 modes, fully open</li><li class="pt">Os 4 modos, totalmente abertos</li>
+          <li class="en">All 12 ships — including Libélula &amp; Touro, exclusive to the full game</li><li class="pt">As 12 naves — incluindo Libélula e Touro, exclusivas do jogo completo</li>
+          <li class="en">99 achievements</li><li class="pt">99 conquistas</li>
+          <li class="en">Yours forever — restore anytime with your Apple ID</li><li class="pt">Seu para sempre — restaure quando quiser com seu ID Apple</li>
+        </ul>
+      </div>
+    </div>
+    <div class="honest">
+      <span class="en">No ads</span><span class="pt">Sem anúncios</span>
+      <span class="en">No subscription</span><span class="pt">Sem assinatura</span>
+      <span class="en">No in-app currency</span><span class="pt">Sem moeda interna</span>
+      <span class="en">No account</span><span class="pt">Sem conta</span>
+      <span class="en">No tracking</span><span class="pt">Sem rastreio</span>
+      <span class="en">Works offline</span><span class="pt">Funciona offline</span>
+    </div>
+    <div class="hero-cta">
+      <span class="soon"><span class="en">Coming soon to the <b>App Store</b></span><span class="pt">Em breve na <b>App Store</b></span></span>
+      <span class="en" style="font-family:var(--hud);font-size:.8rem">REGIONAL PRICES SET BY THE APP STORE · BRAZIL ≈ R$ 49,90</span>
+      <span class="pt" style="font-family:var(--hud);font-size:.8rem">PREÇOS REGIONAIS DEFINIDOS PELA APP STORE · BRASIL ≈ R$ 49,90</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band-night" id="faq">
+  <div class="wrap">
+    <span class="secnum"><span class="en">07 — Questions</span><span class="pt">07 — Perguntas</span></span>
+    <h2 class="mega"><span class="en">Asked, answered</span><span class="pt">Perguntou, respondeu</span></h2>
+    <div class="faq" style="margin-top:2rem">
+      <details>
+        <summary><span class="en">Do I need internet to play?</span><span class="pt">Preciso de internet para jogar?</span></summary>
+        <p class="en">Only to download the game and to unlock it once. After that, Mach 8 HD runs fully offline — on a plane, on a farm, in a tunnel. Forever.</p>
+        <p class="pt">Só para baixar o jogo e para desbloqueá-lo uma vez. Depois disso, o Mach 8 HD funciona totalmente offline — no avião, na fazenda, no túnel. Para sempre.</p>
+      </details>
+      <details>
+        <summary><span class="en">Is the unlock a subscription?</span><span class="pt">O desbloqueio é uma assinatura?</span></summary>
+        <p class="en">No. It is a single payment of US$ 9.99 (regional price set by the App Store) that unlocks the whole game, forever. There is nothing else to buy — no coins, no passes, no season anything.</p>
+        <p class="pt">Não. É um pagamento único de US$ 9,99 (preço regional definido pela App Store) que desbloqueia o jogo inteiro, para sempre. Não há mais nada para comprar — sem moedas, sem passes, sem temporada nenhuma.</p>
+      </details>
+      <details>
+        <summary><span class="en">Which devices does it run on?</span><span class="pt">Em quais aparelhos ele roda?</span></summary>
+        <p class="en">iPhone and iPad running iOS / iPadOS 15 or later. The game is universal: buy once, play on both.</p>
+        <p class="pt">iPhone e iPad com iOS / iPadOS 15 ou posterior. O jogo é universal: comprou uma vez, joga nos dois.</p>
+      </details>
+      <details>
+        <summary><span class="en">Can I play with a controller?</span><span class="pt">Posso jogar com controle?</span></summary>
+        <p class="en">Yes — Bluetooth controllers are supported. Prefer touch? The on-screen buttons are fully customizable: move them, resize them, make them yours.</p>
+        <p class="pt">Sim — controles Bluetooth são suportados. Prefere o toque? Os botões na tela são totalmente personalizáveis: mova, redimensione, deixe do seu jeito.</p>
+      </details>
+      <details>
+        <summary><span class="en">Do you collect my data?</span><span class="pt">Vocês coletam meus dados?</span></summary>
+        <p class="en">No. No accounts, no analytics, no ads, no tracking of any kind. Your progress lives only on your device. The full policy is below — it fits on one screen because there is nothing to hide.</p>
+        <p class="pt">Não. Sem contas, sem analytics, sem anúncios, sem rastreio de nenhum tipo. Seu progresso vive só no seu aparelho. A política completa está abaixo — cabe numa tela só porque não há nada para esconder.</p>
+      </details>
+      <details>
+        <summary><span class="en">I bought the game — how do I restore it on a new device?</span><span class="pt">Comprei o jogo — como restauro num aparelho novo?</span></summary>
+        <p class="en">Install Mach 8 HD, open Options → General → Restore Purchases, and sign in with the same Apple ID. Your unlock comes back, free, in seconds.</p>
+        <p class="pt">Instale o Mach 8 HD, abra Opções → Geral → Restaurar Compras e entre com o mesmo ID Apple. Seu desbloqueio volta, grátis, em segundos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JURÍDICO (texto oficial, verbatim) ============ -->
+<div class="legal">
+  <div class="wrap" style="padding-top:4rem;padding-bottom:4rem">
+    <span class="stamp"><span class="en">Legal — the fine print, in full</span><span class="pt">Jurídico — as letras miúdas, na íntegra</span></span>
+    <nav class="legalnav" aria-label="Legal">
+      <a href="#privacy">Privacy Policy (EN)</a>
+      <a href="#support">Support (EN)</a>
+      <a href="#privacidade">Privacidade (PT)</a>
+      <a href="#suporte">Suporte (PT)</a>
+    </nav>
+<div class="en">
 <section id="privacy">
     <h2>Privacy Policy</h2>
     <p><em>Last updated: December 30, 2026</em></p>
@@ -338,8 +368,7 @@
     <p>Questions about privacy? Write to us at
     <a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a>.</p>
   </section>
-
-  <section id="support">
+<section id="support">
     <h2>Support</h2>
     <p>Need help with Mach 8 HD, found a bug, or want to share feedback? Send an e-mail to
     <a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a> and we will get back to you.</p>
@@ -353,8 +382,9 @@
     active (for example, on a new device), open the game, go to
     <em>Options</em>, and use <em>Restore Purchases</em> while signed in with the same Apple ID.</p>
   </section>
-
-  <section id="privacidade" class="lang" lang="pt-BR">
+</div>
+<div class="pt">
+<section id="privacidade" class="lang" lang="pt-BR">
     <h2>Política de Privacidade</h2>
     <p><em>Última atualização: 30 de dezembro de 2026</em></p>
     <p>Esta Política de Privacidade se aplica ao <strong>Mach 8 HD</strong>, um jogo desenvolvido
@@ -391,8 +421,7 @@
     <p>Dúvidas sobre privacidade? Escreva para
     <a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a>.</p>
   </section>
-
-  <section id="suporte" lang="pt-BR">
+<section id="suporte" lang="pt-BR">
     <h2>Suporte</h2>
     <p>Precisa de ajuda com o Mach 8 HD, encontrou um erro ou quer mandar um comentário? Envie um
     e-mail para <a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a> que responderemos.</p>
@@ -406,11 +435,47 @@
     estiver ativo (por exemplo, num aparelho novo), abra o jogo, vá em
     <em>Opções</em> e use <em>Restaurar Compras</em>, conectado com o mesmo Apple ID.</p>
   </section>
+</div>
   </div>
+</div>
 
-  <footer>
-    <p>© 2026 Hadelard Games · Mach 8 HD · <a href="/">hadelard.com.br</a></p>
-  </footer>
-</main>
+<!-- ============ RODAPÉ ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="wm">Hadelard Games</p>
+        <p class="en">Finished games. Paid once.<br>Played offline, forever.</p>
+        <p class="pt">Jogos completos. Pagos uma vez.<br>Jogados offline, para sempre.</p>
+      </div>
+      <div>
+        <h4>Mach 8 HD</h4>
+        <ul>
+          <li><a href="#modes"><span class="en">Modes</span><span class="pt">Modos</span></a></li>
+          <li><a href="#hangar"><span class="en">The 12 ships</span><span class="pt">As 12 naves</span></a></li>
+          <li><a href="#price"><span class="en">Price</span><span class="pt">Preço</span></a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="../"><span class="en">The studio</span><span class="pt">O estúdio</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="en">Support</span><span class="pt">Suporte</span></h4>
+        <ul>
+          <li><a href="#support">Support (EN)</a></li>
+          <li><a href="#privacy">Privacy Policy (EN)</a></li>
+          <li><a href="#suporte">Suporte (PT)</a></li>
+          <li><a href="#privacidade">Privacidade (PT)</a></li>
+          <li><a href="mailto:hadelard@gmail.com">hadelard@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Hadelard Games · Blumenau, Brazil</span>
+      <span class="en">Designed, built and shipped by one person.</span><span class="pt">Desenhado, construído e publicado por uma pessoa só.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/lang.js" defer></script>
 </body>
 </html>
