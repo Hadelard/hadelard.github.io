@@ -134,7 +134,7 @@ body::after {
 
 ::selection { background: var(--yellow); color: var(--night); }
 
-img, video { max-width: 100%; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--cyan); }
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid var(--yellow); outline-offset: 2px;
